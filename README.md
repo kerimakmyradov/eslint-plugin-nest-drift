@@ -54,7 +54,7 @@ export default [
 ```
 
 **Stricter checks:** use `nestDrift.configs.strict` (flat) or `plugin:nest-drift/legacy-strict`
-(`.eslintrc`) to also enable the opt-in rules and checks.
+(`.eslintrc`) to also enable the opt-in rules and checks (for example `bigint` columns typed as `number`).
 
 Errors appear in your editor through the standard ESLint extension and fail CI through `eslint .`.
 
@@ -78,6 +78,7 @@ Errors appear in your editor through the standard ESLint extension and fail CI t
 | [nested-dto-is-validated](docs/rules/nested-dto-is-validated.md) | `@Type(() => MoneyDto) price: MoneyDto` without `@ValidateNested()` — `MoneyDto`'s `@IsPositive()` never runs | 💼 | 💭 |
 | [param-pipe-matches-type](docs/rules/param-pipe-matches-type.md) | `@Param('id', ParseIntPipe) id: string`, `@Query('on', ParseBoolPipe) on: number` | 💼 | 💭 |
 | [api-property-matches-constraints](docs/rules/api-property-matches-constraints.md) | `@IsPositive() @ApiProperty({ minimum: 0 })` — the docs accept `0`, the API rejects it | 💼 | 💭 |
+| [optional-matches-type](docs/rules/optional-matches-type.md) | `@IsOptional() name: string` — validation lets it be missing, the type promises a string | 🔒 | 💭 |
 
 Rules stay silent when they cannot be sure: `any`, `unknown`, generics, your own decorators,
 discriminated `@Type`, non-literal options. False positives are treated as bugs — please

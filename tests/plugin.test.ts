@@ -13,11 +13,12 @@ const ALL_RULES = [
   'nested-dto-is-validated',
   'nested-type-matches',
   'nullable-matches-type',
+  'optional-matches-type',
   'param-pipe-matches-type',
   'plain-to-instance-matches-source',
   'validator-matches-type',
 ];
-const OPT_IN_RULES = ['guard-covers-required-properties'];
+const OPT_IN_RULES = ['guard-covers-required-properties', 'optional-matches-type'];
 const RECOMMENDED_RULES = ALL_RULES.filter((name) => !OPT_IN_RULES.includes(name));
 
 const prefixed = (names: string[]) => names.map((name) => `nest-drift/${name}`).sort();
@@ -41,7 +42,8 @@ describe('plugin', () => {
     expect(config.files).toEqual(['**/*.ts', '**/*.mts', '**/*.cts']);
     expect(Object.keys(config.rules ?? {}).sort()).toEqual(prefixed(ALL_RULES));
     expect(config.rules?.['nest-drift/plain-to-instance-matches-source']).toEqual(['error', { checkMissing: true }]);
-    expect(config.rules?.['nest-drift/column-matches-type']).toBe('error');
+    expect(config.rules?.['nest-drift/column-matches-type']).toEqual(['error', { bigint: 'string' }]);
+    expect(plugin.configs.recommended.rules?.['nest-drift/column-matches-type']).toBe('error');
   });
 
   it('legacy configs mirror the flat ones for .eslintrc (ESLint 8)', () => {
