@@ -35,7 +35,7 @@ const eslint = legacy
       ],
     });
 
-const results = await eslint.lintFiles(['create-order.dto.ts', 'shape-guards.ts', 'payment.entity.ts']);
+const results = await eslint.lintFiles(['create-order.dto.ts', 'shape-guards.ts', 'payment.entity.ts', 'money.controller.ts']);
 const actual = results
   .flatMap((r) => r.messages.map((m) => `${r.filePath.split(/[\\/]/).pop()}:${m.line}:${m.ruleId}`))
   .sort();
@@ -50,6 +50,9 @@ const expected = [
   'shape-guards.ts:9:nest-drift/guard-in-check-matches-type',
   'payment.entity.ts:7:nest-drift/column-matches-type',
   'payment.entity.ts:12:nest-drift/plain-to-instance-matches-source',
+  'money.controller.ts:6:nest-drift/api-property-matches-constraints',
+  'money.controller.ts:7:nest-drift/nested-dto-is-validated',
+  'money.controller.ts:11:nest-drift/param-pipe-matches-type',
 ].sort();
 
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {

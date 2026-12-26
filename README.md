@@ -1,6 +1,6 @@
 # eslint-plugin-nest-drift
 
-ESLint rules that catch **drift between decorators and TypeScript types** in NestJS DTOs and TypeORM entities.
+ESLint rules that catch **drift between decorators and TypeScript types** in NestJS DTOs, controllers and TypeORM entities.
 
 ```ts
 class CreatePaymentDto {
@@ -75,6 +75,9 @@ Errors appear in your editor through the standard ESLint extension and fail CI t
 | [guard-covers-required-properties](docs/rules/guard-covers-required-properties.md) | a guard on `unknown` that never checks some required property | 🔒 | 💭 |
 | [column-matches-type](docs/rules/column-matches-type.md) | `@Column('decimal') amount: number` (read as string), `date` on `Date`, `nullable: true` without `\| null` | 💼 | 💭 |
 | [plain-to-instance-matches-source](docs/rules/plain-to-instance-matches-source.md) | `plainToInstance(Dto, entity)` copying a `string` into a `number` field; exposed fields the entity lacks (🔒) | 💼 | 💭 |
+| [nested-dto-is-validated](docs/rules/nested-dto-is-validated.md) | `@Type(() => MoneyDto) price: MoneyDto` without `@ValidateNested()` — `MoneyDto`'s `@IsPositive()` never runs | 💼 | 💭 |
+| [param-pipe-matches-type](docs/rules/param-pipe-matches-type.md) | `@Param('id', ParseIntPipe) id: string`, `@Query('on', ParseBoolPipe) on: number` | 💼 | 💭 |
+| [api-property-matches-constraints](docs/rules/api-property-matches-constraints.md) | `@IsPositive() @ApiProperty({ minimum: 0 })` — the docs accept `0`, the API rejects it | 💼 | 💭 |
 
 Rules stay silent when they cannot be sure: `any`, `unknown`, generics, your own decorators,
 discriminated `@Type`, non-literal options. False positives are treated as bugs — please
