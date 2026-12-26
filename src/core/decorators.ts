@@ -64,9 +64,14 @@ export function getKnownDecorators(
   return getDecorators(property, services, KNOWN_MODULES);
 }
 
-/** Decorators on a class property that resolve to an export of one of `modules` (npm package names). */
+/** A node that can carry decorators: class property, method parameter, class. */
+export interface Decorated {
+  decorators: TSESTree.Decorator[];
+}
+
+/** Decorators on a property or parameter that resolve to an export of one of `modules` (npm package names). */
 export function getDecorators<M extends string>(
-  property: TSESTree.PropertyDefinition,
+  property: Decorated,
   services: ParserServicesWithTypeInformation,
   modules: readonly M[],
 ): DecoratorInfo<M>[] {
@@ -157,4 +162,23 @@ export function propertyName(property: TSESTree.PropertyDefinition): string {
   if (key.type === AST_NODE_TYPES.PrivateIdentifier) return `#${key.name}`;
   if (key.type === AST_NODE_TYPES.Literal) return String(key.value);
   return '[computed]';
+}
+
+/** True when every decorator on the node resolves to an export of one of `modules`. */
+export function onlyDecoratorsFrom(
+  node: Decorated,
+  services: ParserServicesWithTypeInformation,
+  modules: readonly string[],
+): boolean {
+  return getDecorators(node, services, modules).length === node.decorators.length;
+}
+
+/** Numeric literal value of `1`, `-1`, `1.5`; undefined for anything else. */
+export function numericLiteral(node: TSESTree.Node | undefined): number | undefined {
+  if (node?.type === AST_NODE_TYPES.Literal && typeof node.value === 'number') return node.value;
+  if (node?.type === AST_NODE_TYPES.UnaryExpression && (node.operator === '-' || node.operator === '+')) {
+    const value = numericLiteral(node.argument);
+    return value === undefined ? undefined : node.operator === '-' ? -value : value;
+  }
+  return undefined;
 }
