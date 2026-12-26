@@ -5,8 +5,13 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # utils (dependency) and rule-tester/parser (dev) must move together, or two copies
+      # of the RuleModule types end up in the tree and typecheck fails.
+      typescript-eslint:
+        patterns: ['@typescript-eslint/*', 'typescript-eslint']
       dev-dependencies:
         dependency-type: development
+        exclude-patterns: ['@typescript-eslint/*', 'typescript-eslint']
     ignore:
       # typescript-eslint supports TypeScript < 6.1; bump the major/minor deliberately.
       - dependency-name: typescript
