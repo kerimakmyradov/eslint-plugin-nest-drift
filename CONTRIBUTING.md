@@ -11,7 +11,7 @@ Thanks for helping make NestJS DTOs safer! Bug reports, false-positive reports a
 
 ## Development setup
 
-Requirements: Node 22+ (the repo's `.nvmrc` pins 24) and npm.
+Requirements: Node 22.18+ or 24.11+ for the dev tooling (the repo's `.nvmrc` pins 24) and a current npm (npm 11.5.1 is known to skip the native binding vitest needs; update npm if tests fail with "Cannot find native binding"). The published plugin itself supports Node 20.19+.
 
 ```bash
 git clone https://github.com/<you>/eslint-plugin-nest-drift.git
@@ -44,7 +44,7 @@ If vitest fails with `Cannot find native binding`, you hit an npm bug with optio
 
 ## Review and merge
 
-- CI must be green (Node 22/24 and the ESLint 8 job). CI for first-time contributors starts after a maintainer approves the run.
+- CI must be green (Node 22/24, the ESLint 8 and 9 jobs, and the Node 20.19–26 compatibility matrix). CI for first-time contributors starts after a maintainer approves the run.
 - A maintainer reviews every PR; `main` only changes through squash-merged pull requests.
 - Releases are cut by the maintainers through the automated "chore: release" PR.
 
