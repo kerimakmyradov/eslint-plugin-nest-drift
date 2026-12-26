@@ -1,6 +1,6 @@
 # eslint-plugin-nest-drift
 
-ESLint rules that catch **drift between decorators and TypeScript types** in NestJS DTOs.
+ESLint rules that catch **drift between decorators and TypeScript types** in NestJS DTOs and TypeORM entities.
 
 ```ts
 class CreatePaymentDto {
@@ -19,8 +19,10 @@ rejected requests, unvalidated data, or a Swagger document that lies to every cl
 npm i -D eslint-plugin-nest-drift
 ```
 
-Requires ESLint 8.57+ or 9+, TypeScript 5.4 – 6.0 and
+Requires Node 20.19+, ESLint 8.57+, 9 or 10, TypeScript 5.4 – 6.0 and
 [typed linting](https://typescript-eslint.io/getting-started/typed-linting).
+CI checks the built plugin on Node 20.19, 20, 22, 24 and 26 and on ESLint 8.57, 9 and 10.
+TypeScript 7 is supported once typescript-eslint supports it.
 
 **Flat config (ESLint 9+):**
 
@@ -52,7 +54,7 @@ export default [
 ```
 
 **Stricter checks:** use `nestDrift.configs.strict` (flat) or `plugin:nest-drift/legacy-strict`
-(`.eslintrc`) to also enable the opt-in rules.
+(`.eslintrc`) to also enable the opt-in rules and checks.
 
 Errors appear in your editor through the standard ESLint extension and fail CI through `eslint .`.
 
@@ -71,6 +73,8 @@ Errors appear in your editor through the standard ESLint extension and fail CI t
 | [guard-discriminant-matches-type](docs/rules/guard-discriminant-matches-type.md) | `x.kind === Kind.Square` in a guard that promises a type without that `kind` | 💼 | 💭 |
 | [guard-in-check-matches-type](docs/rules/guard-in-check-matches-type.md) | `'k' in x` / `!('k' in x)` contradicting the guarded type, or checks that narrow nothing | 💼 | 💭 |
 | [guard-covers-required-properties](docs/rules/guard-covers-required-properties.md) | a guard on `unknown` that never checks some required property | 🔒 | 💭 |
+| [column-matches-type](docs/rules/column-matches-type.md) | `@Column('decimal') amount: number` (read as string), `date` on `Date`, `nullable: true` without `\| null` | 💼 | 💭 |
+| [plain-to-instance-matches-source](docs/rules/plain-to-instance-matches-source.md) | `plainToInstance(Dto, entity)` copying a `string` into a `number` field; exposed fields the entity lacks (🔒) | 💼 | 💭 |
 
 Rules stay silent when they cannot be sure: `any`, `unknown`, generics, your own decorators,
 discriminated `@Type`, non-literal options. False positives are treated as bugs — please
@@ -92,6 +96,40 @@ To turn a rule off for part of the codebase, add an override after `nestDrift.co
 { files: ['src/legacy/**/*.ts'], rules: { 'nest-drift/nullable-matches-type': 'off' } }
 ```
 
+## Using oxlint or Biome
+
+Every rule here needs TypeScript type information. [oxlint's JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins.html)
+do not provide it yet ("Lint rules that rely on TypeScript type-awareness" are listed as unsupported),
+and [Biome plugins](https://biomejs.dev/linter/plugins/) use their own API, not ESLint's.
+Listing `eslint-plugin-nest-drift` in oxlint's `jsPlugins` loads it, but every rule stops with
+"You have used a rule which requires type information".
+
+If your project lints with oxlint, keep it and run ESLint only for these rules:
+
+```js
+// eslint.config.mjs — ESLint runs nest-drift only; oxlint does everything else
+import tseslint from 'typescript-eslint';
+import nestDrift from 'eslint-plugin-nest-drift';
+
+export default [
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  nestDrift.configs.recommended,
+];
+```
+
+```json
+{ "scripts": { "lint": "oxlint && eslint ." } }
+```
+
+If ESLint also runs other rules, add [`eslint-plugin-oxlint`](https://github.com/oxc-project/eslint-plugin-oxlint)
+last in the config to turn off what oxlint already checks.
+
 ## Use it together with `@darraghor/eslint-plugin-nestjs-typed`
 
 [`@darraghor/eslint-plugin-nestjs-typed`](https://github.com/darraghoriordan/eslint-plugin-nestjs-typed)
@@ -109,7 +147,8 @@ It is experimental until 1.0.
 
 ## Roadmap
 
-- **0.3** — entity ↔ DTO drift: a field added or changed in the entity but not in the DTO.
+- ORMs beyond TypeORM (MikroORM, Mongoose) and TypeORM relations — on demand,
+  [open an issue](https://github.com/kerimakmyradov/eslint-plugin-nest-drift/issues).
 
 ## License
 

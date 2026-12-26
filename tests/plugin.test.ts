@@ -3,6 +3,7 @@ import plugin from '../src/index';
 
 const ALL_RULES = [
   'api-property-matches-type',
+  'column-matches-type',
   'each-matches-array',
   'enum-matches-type',
   'guard-covers-required-properties',
@@ -10,6 +11,7 @@ const ALL_RULES = [
   'guard-in-check-matches-type',
   'nested-type-matches',
   'nullable-matches-type',
+  'plain-to-instance-matches-source',
   'validator-matches-type',
 ];
 const OPT_IN_RULES = ['guard-covers-required-properties'];
@@ -35,6 +37,8 @@ describe('plugin', () => {
     expect(config.plugins?.['nest-drift']).toBe(plugin);
     expect(config.files).toEqual(['**/*.ts', '**/*.mts', '**/*.cts']);
     expect(Object.keys(config.rules ?? {}).sort()).toEqual(prefixed(ALL_RULES));
+    expect(config.rules?.['nest-drift/plain-to-instance-matches-source']).toEqual(['error', { checkMissing: true }]);
+    expect(config.rules?.['nest-drift/column-matches-type']).toBe('error');
   });
 
   it('legacy configs mirror the flat ones for .eslintrc (ESLint 8)', () => {
