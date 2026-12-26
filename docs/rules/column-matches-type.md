@@ -75,6 +75,8 @@ Columns without an explicit type are not checked (TypeORM derives it from the Ty
 ```
 
 `bigint` is off by default because the linter cannot see `pg.types.setTypeParser(20, …)`.
+The `strict` configs set `bigint: 'string'` (the node-postgres and mysql2 default), so
+`@Column('bigint') id: number` is reported there; pass `bigint: 'number'` or `'off'` if you parse int8 yourself.
 `reportNullOnNotNull` is off by default: an over-wide type is not a runtime bug.
 
 ## Notes

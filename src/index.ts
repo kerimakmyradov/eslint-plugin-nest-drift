@@ -22,6 +22,8 @@ type RuleEntry = 'error' | ['error', Record<string, unknown>];
 /** Options the `strict` configs pass to rules whose stricter checks are opt-in. */
 const STRICT_OPTIONS: Partial<Record<keyof typeof rules, Record<string, unknown>>> = {
   'plain-to-instance-matches-source': { checkMissing: true },
+  // node-postgres and mysql2 return BIGINT / int8 as strings unless a custom type parser is set.
+  'column-matches-type': { bigint: 'string' },
 };
 
 function ruleLevels(strict: boolean): Record<string, RuleEntry> {

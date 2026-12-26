@@ -54,7 +54,7 @@ export default [
 ```
 
 **Stricter checks:** use `nestDrift.configs.strict` (flat) or `plugin:nest-drift/legacy-strict`
-(`.eslintrc`) to also enable the opt-in rules and checks.
+(`.eslintrc`) to also enable the opt-in rules and checks (for example `bigint` columns typed as `number`).
 
 Errors appear in your editor through the standard ESLint extension and fail CI through `eslint .`.
 
