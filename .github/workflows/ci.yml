@@ -24,13 +24,9 @@ jobs:
       - run: npm run build
       - run: npm run smoke
 
-  eslint-compat:
-    # The built plugin must work on every ESLint major it declares: 8.57 (legacy `.eslintrc`) and 9.
-    # ESLint 10 is covered by the `test` job.
+  eslint-8:
+    # Legacy `.eslintrc` users: the built plugin must still work on ESLint 8.57.
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        eslint: ['8.57.1', '9']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,7 +36,22 @@ jobs:
       - run: npm ci
       - run: npm run build
       # Installing on top of the tree can drop vitest's native binding (npm/cli#4828); only smoke runs after this.
-      - run: npm install --no-save eslint@${{ matrix.eslint }}
+      - run: npm install --no-save eslint@8.57.1
+      - run: npm run smoke
+
+  eslint-9:
+    # Flat config on ESLint 9 (ESLint 10 is covered by the `test` job).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Installing on top of the tree can drop vitest's native binding (npm/cli#4828); only smoke runs after this.
+      - run: npm install --no-save eslint@9
       - run: npm run smoke
 
   node-compat:
