@@ -8,10 +8,13 @@ export {
   getKnownDecorators,
   isTrueLiteral,
   KNOWN_MODULES,
+  numericLiteral,
+  onlyDecoratorsFrom,
   packageOfFile,
   propertyName,
   resolveSymbol,
   unwrapThunk,
+  type Decorated,
   type DecoratorInfo,
   type KnownModule,
 } from './decorators';

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import plugin from '../src/index';
 
 const ALL_RULES = [
+  'api-property-matches-constraints',
   'api-property-matches-type',
   'column-matches-type',
   'each-matches-array',
@@ -9,8 +10,10 @@ const ALL_RULES = [
   'guard-covers-required-properties',
   'guard-discriminant-matches-type',
   'guard-in-check-matches-type',
+  'nested-dto-is-validated',
   'nested-type-matches',
   'nullable-matches-type',
+  'param-pipe-matches-type',
   'plain-to-instance-matches-source',
   'validator-matches-type',
 ];
