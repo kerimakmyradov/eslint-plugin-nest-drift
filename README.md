@@ -19,8 +19,10 @@ rejected requests, unvalidated data, or a Swagger document that lies to every cl
 npm i -D eslint-plugin-nest-drift
 ```
 
-Requires ESLint 8.57+ or 9+, TypeScript 5.4 – 6.0 and
+Requires Node 20.19+, ESLint 8.57+, 9 or 10, TypeScript 5.4 – 6.0 and
 [typed linting](https://typescript-eslint.io/getting-started/typed-linting).
+CI checks the built plugin on Node 20.19, 20, 22, 24 and 26 and on ESLint 8.57, 9 and 10.
+TypeScript 7 is supported once typescript-eslint supports it.
 
 **Flat config (ESLint 9+):**
 
@@ -93,6 +95,40 @@ To turn a rule off for part of the codebase, add an override after `nestDrift.co
 ```js
 { files: ['src/legacy/**/*.ts'], rules: { 'nest-drift/nullable-matches-type': 'off' } }
 ```
+
+## Using oxlint or Biome
+
+Every rule here needs TypeScript type information. [oxlint's JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins.html)
+do not provide it yet ("Lint rules that rely on TypeScript type-awareness" are listed as unsupported),
+and [Biome plugins](https://biomejs.dev/linter/plugins/) use their own API, not ESLint's.
+Listing `eslint-plugin-nest-drift` in oxlint's `jsPlugins` loads it, but every rule stops with
+"You have used a rule which requires type information".
+
+If your project lints with oxlint, keep it and run ESLint only for these rules:
+
+```js
+// eslint.config.mjs — ESLint runs nest-drift only; oxlint does everything else
+import tseslint from 'typescript-eslint';
+import nestDrift from 'eslint-plugin-nest-drift';
+
+export default [
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  nestDrift.configs.recommended,
+];
+```
+
+```json
+{ "scripts": { "lint": "oxlint && eslint ." } }
+```
+
+If ESLint also runs other rules, add [`eslint-plugin-oxlint`](https://github.com/oxc-project/eslint-plugin-oxlint)
+last in the config to turn off what oxlint already checks.
 
 ## Use it together with `@darraghor/eslint-plugin-nestjs-typed`
 

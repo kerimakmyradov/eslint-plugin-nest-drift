@@ -38,3 +38,38 @@ jobs:
       # Installing on top of the tree can drop vitest's native binding (npm/cli#4828); only smoke runs after this.
       - run: npm install --no-save eslint@8.57.1
       - run: npm run smoke
+
+  eslint-9:
+    # Flat config on ESLint 9 (ESLint 10 is covered by the `test` job).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Installing on top of the tree can drop vitest's native binding (npm/cli#4828); only smoke runs after this.
+      - run: npm install --no-save eslint@9
+      - run: npm run smoke
+
+  node-compat:
+    # Users run the plugin on any Node the package declares (engines: >=20.19.0), not only on the
+    # versions the dev tooling needs: build on 24, then lint with the built plugin on each Node.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20.19.0', '20', '22', '24', '26']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version && node scripts/smoke.mjs
