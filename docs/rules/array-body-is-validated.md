@@ -2,7 +2,7 @@
 
 Require `ParseArrayPipe({ items })` on `@Body()` / `@Query()` arrays of validated DTOs.
 
-💼 Enabled in `recommended`. 💭 Requires type information.
+🆕 Not in a config yet: enable `'nest-drift/array-body-is-validated': 'error'`. It joins `recommended` in the next minor release. 💭 Requires type information.
 
 ## Why
 

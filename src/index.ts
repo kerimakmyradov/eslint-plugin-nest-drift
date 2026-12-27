@@ -22,14 +22,18 @@ type RuleEntry = 'error' | ['error', Record<string, unknown>];
 /** Options the `strict` configs pass to rules whose stricter checks are opt-in. */
 const STRICT_OPTIONS: Partial<Record<keyof typeof rules, Record<string, unknown>>> = {
   'plain-to-instance-matches-source': { checkMissing: true },
-  // node-postgres and mysql2 return BIGINT / int8 as strings unless a custom type parser is set.
-  'column-matches-type': { bigint: 'string' },
 };
+
+/**
+ * Rules released in a patch version: available to enable by hand, but kept out of the shared configs so a
+ * patch update never adds reports to `recommended` / `strict`. They join the configs in the next minor.
+ */
+const NOT_IN_CONFIGS_YET: ReadonlySet<string> = new Set(['optional-matches-type', 'array-body-is-validated']);
 
 function ruleLevels(strict: boolean): Record<string, RuleEntry> {
   return Object.fromEntries(
     Object.entries(rules)
-      .filter(([, rule]) => strict || rule.meta.docs?.recommended)
+      .filter(([name, rule]) => !NOT_IN_CONFIGS_YET.has(name) && (strict || rule.meta.docs?.recommended))
       .map(([name]) => {
         const options = strict ? STRICT_OPTIONS[name as keyof typeof rules] : undefined;
         return [`${PLUGIN_NAME}/${name}`, options ? ['error', options] : 'error'];

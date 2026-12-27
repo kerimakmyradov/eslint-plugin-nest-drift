@@ -53,7 +53,6 @@ const expected = [
   'money.controller.ts:6:nest-drift/api-property-matches-constraints',
   'money.controller.ts:7:nest-drift/nested-dto-is-validated',
   'money.controller.ts:11:nest-drift/param-pipe-matches-type',
-  'money.controller.ts:12:nest-drift/array-body-is-validated',
 ].sort();
 
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {

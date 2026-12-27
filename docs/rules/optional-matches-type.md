@@ -2,7 +2,7 @@
 
 Require properties with `@IsOptional()` to be optional in TypeScript.
 
-🔒 Enabled in `strict` only. 💭 Requires type information.
+🆕 Not in a config yet: enable `'nest-drift/optional-matches-type': 'error'`. It joins `strict` (not `recommended`) in the next minor release. 💭 Requires type information.
 
 ## Why
 
