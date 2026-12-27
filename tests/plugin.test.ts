@@ -4,6 +4,7 @@ import plugin from '../src/index';
 const ALL_RULES = [
   'api-property-matches-constraints',
   'api-property-matches-type',
+  'array-body-is-validated',
   'column-matches-type',
   'each-matches-array',
   'enum-matches-type',

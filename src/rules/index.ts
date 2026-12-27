@@ -1,5 +1,6 @@
 import { apiPropertyMatchesConstraints } from './api-property-matches-constraints';
 import { apiPropertyMatchesType } from './api-property-matches-type';
+import { arrayBodyIsValidated } from './array-body-is-validated';
 import { columnMatchesType } from './column-matches-type';
 import { eachMatchesArray } from './each-matches-array';
 import { enumMatchesType } from './enum-matches-type';
@@ -30,4 +31,5 @@ export const rules = {
   'param-pipe-matches-type': paramPipeMatchesType,
   'api-property-matches-constraints': apiPropertyMatchesConstraints,
   'optional-matches-type': optionalMatchesType,
+  'array-body-is-validated': arrayBodyIsValidated,
 };

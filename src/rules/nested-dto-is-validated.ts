@@ -1,34 +1,11 @@
 import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 import type { TSESTree } from '@typescript-eslint/utils';
-import ts from 'typescript';
 import { createRule } from '../core/create-rule';
 import { getDecorators, getKnownDecorators, onlyDecoratorsFrom, propertyName } from '../core/decorators';
-import { getTsDecorators } from '../core/ts-decorators';
+import { hasValidators } from '../core/validated-class';
 import { collectionElementType, isCollectionType, isUncheckable, nonNullish } from '../core/type-compare';
 
 const KNOWN = ['class-validator', 'class-transformer', '@nestjs/swagger'] as const;
-
-/** Class declaration behind an instance type, if the type is a class instance. */
-function classDeclarationOf(type: ts.Type): ts.ClassLikeDeclaration | undefined {
-  const declaration = type.getSymbol()?.declarations?.find(ts.isClassLike);
-  return declaration && (type.getFlags() & ts.TypeFlags.Object) !== 0 ? declaration : undefined;
-}
-
-/** The class or one of its base classes declares a property with a class-validator decorator. */
-function hasValidators(type: ts.Type, checker: ts.TypeChecker, seen = new Set<ts.Type>()): boolean {
-  if (seen.has(type)) return false;
-  seen.add(type);
-  const declaration = classDeclarationOf(type);
-  if (!declaration) return false;
-  const own = declaration.members.some(
-    (member) =>
-      ts.isPropertyDeclaration(member) &&
-      getTsDecorators(member, checker).some((d) => d.module === 'class-validator'),
-  );
-  if (own) return true;
-  const bases = type.isClassOrInterface() ? checker.getBaseTypes(type) : [];
-  return bases.some((base) => hasValidators(base, checker, seen));
-}
 
 export const nestedDtoIsValidated = createRule({
   name: 'nested-dto-is-validated',
