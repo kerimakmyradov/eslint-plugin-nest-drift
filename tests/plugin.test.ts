@@ -4,6 +4,7 @@ import plugin from '../src/index';
 const ALL_RULES = [
   'api-property-matches-constraints',
   'api-property-matches-type',
+  'array-body-is-validated',
   'column-matches-type',
   'each-matches-array',
   'enum-matches-type',
@@ -13,12 +14,16 @@ const ALL_RULES = [
   'nested-dto-is-validated',
   'nested-type-matches',
   'nullable-matches-type',
+  'optional-matches-type',
   'param-pipe-matches-type',
   'plain-to-instance-matches-source',
   'validator-matches-type',
 ];
-const OPT_IN_RULES = ['guard-covers-required-properties'];
-const RECOMMENDED_RULES = ALL_RULES.filter((name) => !OPT_IN_RULES.includes(name));
+const OPT_IN_RULES = ['guard-covers-required-properties', 'optional-matches-type'];
+/** Released in a patch: not in any config until the next minor. */
+const NOT_IN_CONFIGS_YET = ['optional-matches-type', 'array-body-is-validated'];
+const CONFIG_RULES = ALL_RULES.filter((name) => !NOT_IN_CONFIGS_YET.includes(name));
+const RECOMMENDED_RULES = CONFIG_RULES.filter((name) => !OPT_IN_RULES.includes(name));
 
 const prefixed = (names: string[]) => names.map((name) => `nest-drift/${name}`).sort();
 
@@ -39,7 +44,7 @@ describe('plugin', () => {
     const config = plugin.configs.strict;
     expect(config.plugins?.['nest-drift']).toBe(plugin);
     expect(config.files).toEqual(['**/*.ts', '**/*.mts', '**/*.cts']);
-    expect(Object.keys(config.rules ?? {}).sort()).toEqual(prefixed(ALL_RULES));
+    expect(Object.keys(config.rules ?? {}).sort()).toEqual(prefixed(CONFIG_RULES));
     expect(config.rules?.['nest-drift/plain-to-instance-matches-source']).toEqual(['error', { checkMissing: true }]);
     expect(config.rules?.['nest-drift/column-matches-type']).toBe('error');
   });
