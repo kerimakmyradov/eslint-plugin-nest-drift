@@ -1,5 +1,13 @@
 # eslint-plugin-nest-drift
 
+## 0.4.1
+
+### Patch Changes
+
+- c275fe2: New rule `array-body-is-validated`, not in any config yet: `@Body() items: ItemDto[]` is reported, because `ValidationPipe` sees only `Array` and never validates the elements. Enable it with `'nest-drift/array-body-is-validated': 'error'`; it joins `recommended` in the next minor release. `recommended` and `strict` report exactly what they did in 0.4.0.
+- c275fe2: New rule `optional-matches-type`, not in any config yet: `@IsOptional() name: string` lets a request without `name` pass validation while the type promises a string. Enable it with `'nest-drift/optional-matches-type': 'error'`; it joins `strict` in the next minor release.
+- c275fe2: Docs: `column-matches-type` with `{ bigint: 'string' }` reports `@Column('bigint') id: number` (node-postgres and mysql2 return BIGINT as strings). The `strict` configs will enable it in the next minor release.
+
 ## 0.4.0
 
 ### Minor Changes
