@@ -1,5 +1,9 @@
 # eslint-plugin-nest-drift
 
+[![npm](https://img.shields.io/npm/v/eslint-plugin-nest-drift)](https://www.npmjs.com/package/eslint-plugin-nest-drift)
+[![CI](https://github.com/kerimakmyradov/eslint-plugin-nest-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/kerimakmyradov/eslint-plugin-nest-drift/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/eslint-plugin-nest-drift)](LICENSE)
+
 ESLint rules that catch **drift between decorators and TypeScript types** in NestJS DTOs, controllers and TypeORM entities.
 
 ```ts
@@ -78,6 +82,7 @@ Errors appear in your editor through the standard ESLint extension and fail CI t
 | [nested-dto-is-validated](docs/rules/nested-dto-is-validated.md) | `@Type(() => MoneyDto) price: MoneyDto` without `@ValidateNested()` — `MoneyDto`'s `@IsPositive()` never runs | 💼 | 💭 |
 | [param-pipe-matches-type](docs/rules/param-pipe-matches-type.md) | `@Param('id', ParseIntPipe) id: string`, `@Query('on', ParseBoolPipe) on: number` | 💼 | 💭 |
 | [api-property-matches-constraints](docs/rules/api-property-matches-constraints.md) | `@IsPositive() @ApiProperty({ minimum: 0 })` — the docs accept `0`, the API rejects it | 💼 | 💭 |
+| [array-body-is-validated](docs/rules/array-body-is-validated.md) | `@Body() items: ItemDto[]` — `ValidationPipe` skips the elements, use `ParseArrayPipe({ items })` | 💼 | 💭 |
 | [optional-matches-type](docs/rules/optional-matches-type.md) | `@IsOptional() name: string` — validation lets it be missing, the type promises a string | 🔒 | 💭 |
 
 Rules stay silent when they cannot be sure: `any`, `unknown`, generics, your own decorators,
