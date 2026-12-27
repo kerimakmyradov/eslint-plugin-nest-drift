@@ -1,5 +1,11 @@
 # eslint-plugin-nest-drift
 
+## 0.4.2
+
+### Patch Changes
+
+- b415db3: Package metadata: restore TypeORM in the description and the `typeorm` keyword, so the package is found when searching npm for TypeORM tooling.
+
 ## 0.4.1
 
 ### Patch Changes
